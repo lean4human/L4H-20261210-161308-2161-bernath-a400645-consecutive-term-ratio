@@ -24,6 +24,30 @@
           "value": "该猜想给出一类带平方减项、每步取整的递推数列的精确渐近增长比。"
         }
       },
+      "review": {
+        "boundary_cases": "The recurrence starts at four and reaches back as far as one. A zero radicand is allowed, nearest rounding has no ties on this domain and tail denominators are strictly positive.",
+        "correspondence": {
+          "conclusion": "The target requires existence, eventual positivity and ratio convergence for every admissible sequence, and membership and maximality for the specified real root.",
+          "correspondence": "The signed terms and nested radicals agree with the source formulas. The quantified tail is the epsilon expansion of the limit and the real-root inequality has the maximality direction.",
+          "definitions": "The Lean sequence is natural-valued. The radicand uses signed integer arithmetic and the update rounds its real square root. The exact radical defines the proposed limit.",
+          "hypotheses": "The seed values are zero at indices one through three and one at four. The recurrence and nonnegative radicand apply at every natural index at least four.",
+          "reviewer": "site-review-rtyiRpFiVJJzlhgNXTlg7_ogconCRpdIyTwvMyeLJVI",
+          "scope": "This is the single conjecture in COMMENTS with the A400645 initial values and update. It includes the ratio limit and its exact root identification.",
+          "source_statement": "COMMENTS in OEIS A400645 revision 21 proposes the ratio limit and describes it as the largest real root. NAME, OFFSET and MATHEMATICA fix the recurrence and initial data."
+        },
+        "dependencies": "The target imports Mathlib and uses its numeric types, real square root and round operations. The fixed Trureturing theorem is external proof evidence.",
+        "domains": "Indices and terms are natural numbers, the signed radicand is an integer and the square roots, ratios, epsilon and roots of the octic are real.",
+        "evidence": {
+          "audit_sha256": "65746326d9371eed10051785e78b2662b3b2de159703bdc03d8e1e85cfb2bd6d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "88b3a52f42a1e4c2417b72fc7d50a4ef4fc7d205dcf8b841bb6d5788478180e4"
+        },
+        "nonvacuity": "The existence conjunct requires an admissible sequence. The octic equality gives a real root so the universal upper bound makes it the largest root.",
+        "preparer": "site-publication-d9752d946c586b6573637df383586e9133c1d8b9",
+        "reviewer": "site-review-rtyiRpFiVJJzlhgNXTlg7_ogconCRpdIyTwvMyeLJVI",
+        "source_sha256": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483",
+        "target_digest": "66c9b7754dfbed850566342580aa8cec51a9097ed2df0c0678913b4c0a7e5486"
+      },
       "source": {
         "authors": [
           "Bence Bernáth"
@@ -34,7 +58,7 @@
         "revision": "d9752d946c586b6573637df383586e9133c1d8b9",
         "sha256": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "66c9b7754dfbed850566342580aa8cec51a9097ed2df0c0678913b4c0a7e5486"
     }
   }
