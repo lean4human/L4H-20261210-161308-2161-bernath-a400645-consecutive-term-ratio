@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Lean value at index zero is unused. The three explicitly zero terms precede the convergence tail.",
+      "clause": "domain-and-initial-values",
+      "conclusion": "Terms one, two and three are zero, and the term at index four is equal to one.",
+      "definitions": "A function from naturals to naturals represents the specified sequence of nonnegative integer terms.",
+      "dependencies": "The seed match uses OFFSET L184 and MATHEMATICA L262 and is confirmed by the program list at L284.",
+      "hypotheses": "OFFSET begins at one, and the MATHEMATICA recurrence supplies all four initial values.",
+      "nonvacuity": "The four assignments are compatible. A separate conjunct requires a witness satisfying every later update as well.",
+      "quantifiers": "All admissible sequences satisfy the same four initial assignments at the indicated positive indices.",
+      "scope_and_credit": "These initial data belong to OEIS A400645. The entry credits the MATHEMATICA example to Amiram Eldar.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first update uses indices one through four. Zero radicands are allowed, and the square of a half-integer is never an integer.",
+      "clause": "signed-recurrence-and-rounding",
+      "conclusion": "The integer cast of the next term is the nearest integer to the real square root of the signed radicand.",
+      "definitions": "Lean casts all terms into the integers before squaring and subtracting the oldest square. It rounds the real square root to an integer.",
+      "dependencies": "NAME L131 fixes the signs. The Python threshold at PROG L288–292 implements nearest rounding for an integer radicand.",
+      "hypotheses": "The sequence terms are naturals, the running index is at least four and the signed radicand is required to be nonnegative.",
+      "nonvacuity": "The first radicand is one. Existence of a witness respecting the radicand guard at every later index is an explicit obligation.",
+      "quantifiers": "Each admissible sequence obeys the specified update and radicand guard for every natural index at least four.",
+      "scope_and_credit": "The clause models Bernáth’s signed four-square rule for A400645. The companion sequence A400644 adds three squares.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Real.sqrt selects the nonnegative branch at each square root. The two octic conjuncts identify the desired root.",
+      "clause": "exact-algebraic-limit",
+      "conclusion": "The Lean constant gives the exact nested radical displayed in the statement as the proposed limit.",
+      "definitions": "The numerator is one plus square root of thirteen plus square root of twice square root of thirteen minus two. The outer square root acts on that numerator divided by four.",
+      "dependencies": "COMMENTS and CROSSREFS identify the source limit as the square root of the number whose decimal expansion is A289917. The dossier spells out the exact radical.",
+      "hypotheses": "The nested radicands are nonnegative and the denominator is the positive real number four.",
+      "nonvacuity": "The positive radical rounds to 1.3122819079 at ten decimal places, agreeing with the approximation in COMMENTS.",
+      "quantifiers": "One fixed real constant is used for every admissible sequence, every positive epsilon and every tail index.",
+      "scope_and_credit": "Bernáth’s entry gives the decimal and root identification. The dossier and the fixed Trureturing definitions give the exact radical representation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Only positive indices enter the predicate and the conclusion about ratios. Index zero is free.",
+      "clause": "source-sequence-existence",
+      "conclusion": "There is an admissible sequence globally. This states the well-definedness implicit in treating the recurrence as an OEIS sequence.",
+      "definitions": "The witness must satisfy the same source-sequence predicate that serves as the hypothesis in the universal convergence clause.",
+      "dependencies": "The source NAME and MATHEMATICA fields determine the predicate to be satisfied by the witness.",
+      "hypotheses": "The witness has the four source seeds and satisfies the update and nonnegative-radicand condition at every index at least four.",
+      "nonvacuity": "The existential conjunct requires a witness separately from the convergence implication and rules out an empty class of sequences.",
+      "quantifiers": "The target begins by requiring at least one admissible function from natural numbers to natural numbers.",
+      "scope_and_credit": "Well-definedness is an explicit obligation of the same problem. The fixed Trureturing result discharges this existence clause.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first three terms may be zero. All indices in the claimed tail, including the threshold itself, satisfy positivity and the ratio bound.",
+      "clause": "universal-positive-tail-ratio",
+      "conclusion": "Every tail denominator is strictly positive and the absolute difference of every corresponding ratio from the limit is strictly less than epsilon.",
+      "definitions": "The ratio is term n plus one divided by term n after real coercions. Absolute value measures its distance from the fixed exact limit.",
+      "dependencies": "This is the epsilon expansion of the limit in COMMENTS L200 using the exact radical and the signed recurrence specified in the other clauses.",
+      "hypotheses": "The sequence satisfies the source predicate, epsilon is strictly positive and the running index is at least the chosen threshold.",
+      "nonvacuity": "A separate conjunct supplies a source-sequence witness. Every positive epsilon requires a threshold controlling an infinite tail.",
+      "quantifiers": "For each admissible sequence and each positive real epsilon there is a natural threshold at least four. Both conclusions hold at every index from that threshold on.",
+      "scope_and_credit": "The scope is Bernáth’s recurrence with the stated seeds. The fixed theorem proves the assertion for every admissible sequence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source relates the octic to the quartic in A116732 by writing y equal to x squared. The target keeps the source octic in x.",
+      "clause": "octic-root-equation",
+      "conclusion": "The polynomial evaluated at the proposed limit is zero, which asserts membership in the real root set.",
+      "definitions": "The octic evaluates powers eight, six, four and two of that constant with signs plus, minus, minus and minus, and adds one.",
+      "dependencies": "COMMENTS L200 supplies the octic. The preceding Lean definitions bind the same real candidate used in this equality.",
+      "hypotheses": "The radical defines the real candidate. The coefficients come from the polynomial in the source COMMENTS paragraph.",
+      "nonvacuity": "The root equation ensures that the real root set actually contains the candidate appearing in the upper-bound conjunct.",
+      "quantifiers": "The root equation concerns a single fixed real constant independently of the sequence witness or the tail index.",
+      "scope_and_credit": "The root membership statement is part of the source identification of the limiting ratio and is covered by the fixed theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Negative roots are included, equality with the candidate is permitted and the predicate covers every real root.",
+      "clause": "largest-real-root",
+      "conclusion": "The inequality places each root x at or below the proposed limiting ratio, in the required maximality direction.",
+      "definitions": "A largest real root is a root that is an upper bound of all real roots. The immediately preceding conjunct gives membership.",
+      "dependencies": "The source phrase largest real root occurs at COMMENTS L200. Lean combines the universal upper bound with the equality at the candidate.",
+      "hypotheses": "The input x only needs to satisfy the real polynomial equation. All signs of x are allowed.",
+      "nonvacuity": "The separate root equation supplies a member of the root set, making the universal upper bound a largest root.",
+      "quantifiers": "The implication quantifies over every real x that satisfies the given octic equation.",
+      "scope_and_credit": "Maximality is the second algebraic obligation of this source prompt. The fixed result supplies it along with the root equation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "88b3a52f42a1e4c2417b72fc7d50a4ef4fc7d205dcf8b841bb6d5788478180e4",
+  "repository": "lean4human/L4H-20261210-161308-2161-bernath-a400645-consecutive-term-ratio",
+  "reviewer_operation": "site-review-rtyiRpFiVJJzlhgNXTlg7_ogconCRpdIyTwvMyeLJVI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete A400645 entry supplies the signed recurrence in NAME, the starting index in OFFSET and the four seed values in MATHEMATICA and PROG. COMMENTS proposes the ratio limit, identifies it with the square root of A289917 and calls it the largest real root of the octic. The target retains all three conclusions about the limit and root, and states well-definedness and eventual positivity of the ratio denominator explicitly. The other cross-references give context for the same conjecture.",
+  "source_digest": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483",
+  "target_id": "proposition"
+}
