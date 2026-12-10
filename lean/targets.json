@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161308-2161-bernath-a400645-consecutive-term-ratio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the recurrence below define at least one sequence, with every such sequence eventually positive and its consecutive-term ratio converging to\n$$\n\\alpha=\\sqrt{\\frac{1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2}}{4}}\\,?\n$$\nThe conjecture identifies $\\alpha$ as the largest real root of $x^8-x^6-x^4-x^2+1=0$. In the convergence claim, for each real $\\varepsilon>0$ there must be an integer $N\\ge 4$ such that $a_n>0$ and $\\left|a_{n+1}/a_n-\\alpha\\right|<\\varepsilon$ for every integer $n\\ge N$.",
+          "title": "Bernáth’s conjecture on the consecutive-term ratio of OEIS A400645",
+          "value": "The conjecture gives an exact asymptotic growth ratio for a recurrence with rounding at each step and a subtracted square."
+        },
+        "zh": {
+          "statement": "下列递推式是否至少定义一个数列，且每个符合递推式和初值的数列最终各项均为正，其相邻项比值收敛到\n$$\n\\alpha=\\sqrt{\\frac{1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2}}{4}}\\,?\n$$\n猜想同时断言 $\\alpha$ 是方程 $x^8-x^6-x^4-x^2+1=0$ 的最大实根。收敛的精确含义是，对每个实数 $\\varepsilon>0$，存在整数 $N\\ge 4$，使每个整数 $n\\ge N$ 均满足 $a_n>0$ 及 $\\left|a_{n+1}/a_n-\\alpha\\right|<\\varepsilon$。",
+          "title": "Bernáth 的 OEIS A400645 相邻项比值极限猜想",
+          "value": "该猜想给出一类带平方减项、每步取整的递推数列的精确渐近增长比。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bence Bernáth"
+        ],
+        "locator": "A400645, revision 21, the COMMENTS paragraph beginning “Numerical evidence suggests”. NAME gives the recurrence, OFFSET gives the initial index, and MATHEMATICA gives the four initial terms. CROSSREFS identifies the square of the proposed limit with A289917.",
+        "path": "README.md",
+        "prior_credit": "Bence Bernáth proposed the consecutive-term ratio in OEIS A400645 on numerical evidence. The cited Trureturing theorem proves existence, eventual positivity and convergence for every sequence satisfying the signed recurrence and the four initial values, and identifies the limit as the largest real root of the stated polynomial.",
+        "revision": "d9752d946c586b6573637df383586e9133c1d8b9",
+        "sha256": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483"
+      },
+      "state": "preparing",
+      "target_digest": "66c9b7754dfbed850566342580aa8cec51a9097ed2df0c0678913b4c0a7e5486"
+    }
+  }
 }
