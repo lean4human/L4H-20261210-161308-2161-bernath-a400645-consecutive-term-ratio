@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Take nonnegative integer terms with $a_1=a_2=a_3=0$ and $a_4=1$.",
+      "id": "domain-and-initial-values",
+      "lean_fragment": "private def bernathA400645IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 0 ∧ a 4 = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take nonnegative integer terms with $a_1=a_2=a_3=0$ and $a_4=1$. For every integer $n\\ge 4$, require\n$$\ns_n=a_n^2+a_{n-1}^2+a_{n-2}^2-a_{n-3}^2\\ge 0,\n\\qquad a_{n+1}=\\operatorname{round}\\bigl(\\sqrt{s_n}\\bigr).\n$$\nCompute $s_n$ in the integers and round the real square root to the nearest integer. The square root of a nonnegative integer cannot be a half-integer, so this specifies the rounding uniquely. The recurrence uses only positive indices.",
+      "id": "signed-recurrence-and-rounding",
+      "lean_fragment": "private def bernathA400645Radicand (a : ℕ → ℕ) (n : ℕ) : ℤ :=\n  (a n : ℤ) ^ 2 + (a (n - 1) : ℤ) ^ 2 + (a (n - 2) : ℤ) ^ 2 -\n    (a (n - 3) : ℤ) ^ 2\n\nprivate def bernathA400645IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 0 ∧ a 4 = 1 ∧\n    ∀ n : ℕ, 4 ≤ n →\n      0 ≤ bernathA400645Radicand a n ∧\n        (a (n + 1) : ℤ) = round (Real.sqrt (bernathA400645Radicand a n : ℝ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the recurrence below define at least one sequence, with every such sequence eventually positive and its consecutive-term ratio converging to\n$$\n\\alpha=\\sqrt{\\frac{1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2}}{4}}\\,?\n$$",
+      "id": "exact-algebraic-limit",
+      "lean_fragment": "private noncomputable def bernathA400645SquaredLimit : ℝ :=\n  (1 + Real.sqrt 13 + Real.sqrt (2 * Real.sqrt 13 - 2)) / 4\n\nprivate noncomputable def bernathA400645LimitingRatio : ℝ :=\n  Real.sqrt bernathA400645SquaredLimit",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the recurrence below define at least one sequence,",
+      "id": "source-sequence-existence",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, bernathA400645IsSourceSequence a) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In the convergence claim, for each real $\\varepsilon>0$ there must be an integer $N\\ge 4$ such that $a_n>0$ and $\\left|a_{n+1}/a_n-\\alpha\\right|<\\varepsilon$ for every integer $n\\ge N$.",
+      "id": "universal-positive-tail-ratio",
+      "lean_fragment": "    (∀ a : ℕ → ℕ, bernathA400645IsSourceSequence a →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N : ℕ, 4 ≤ N ∧\n          ∀ n : ℕ, N ≤ n →\n            0 < a n ∧\n              |(a (n + 1) : ℝ) / (a n : ℝ) - bernathA400645LimitingRatio| < ε) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture identifies $\\alpha$ as the largest real root of $x^8-x^6-x^4-x^2+1=0$.",
+      "id": "octic-root-equation",
+      "lean_fragment": "    bernathA400645LimitingRatio ^ 8 - bernathA400645LimitingRatio ^ 6 -\n      bernathA400645LimitingRatio ^ 4 - bernathA400645LimitingRatio ^ 2 + 1 = 0 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture identifies $\\alpha$ as the largest real root of $x^8-x^6-x^4-x^2+1=0$.",
+      "id": "largest-real-root",
+      "lean_fragment": "    (∀ x : ℝ, x ^ 8 - x ^ 6 - x ^ 4 - x ^ 2 + 1 = 0 → x ≤ bernathA400645LimitingRatio)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d9752d946c586b6573637df383586e9133c1d8b9",
+  "reading": {
+    "en": {
+      "contribution": "The target makes well-definedness and positivity explicit and relates consecutive-term ratios to the largest real root of the stated octic.",
+      "credit": "Bence Bernáth proposed the ratio on numerical evidence in OEIS A400645. The fixed Trureturing theorem D5.S1.Recurrence.OEISA400645.result proves the full target.",
+      "motivation": "The conjecture asks for the exact growth ratio in OEIS A400645, whose update takes the nearest integer to a square root and includes one subtracted square.",
+      "statement": "Does the recurrence below define at least one sequence, with every such sequence eventually positive and its consecutive-term ratio converging to\n$$\n\\alpha=\\sqrt{\\frac{1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2}}{4}}\\,?\n$$\nThe conjecture identifies $\\alpha$ as the largest real root of $x^8-x^6-x^4-x^2+1=0$. In the convergence claim, for each real $\\varepsilon>0$ there must be an integer $N\\ge 4$ such that $a_n>0$ and $\\left|a_{n+1}/a_n-\\alpha\\right|<\\varepsilon$ for every integer $n\\ge N$.",
+      "title": "Bernáth’s conjecture on the consecutive-term ratio of OEIS A400645"
+    },
+    "zh": {
+      "contribution": "目标明确要求数列存在、尾段各项为正，并把该初值递推的相邻项比值极限与给定八次方程的最大实根对应起来。",
+      "credit": "Bence Bernáth 在 OEIS A400645 中根据数值证据提出猜想。Trureturing 的固定声明 D5.S1.Recurrence.OEISA400645.result 给出完整 Lean 证明。",
+      "motivation": "OEIS A400645 每步开方后取最近整数，且被开方数含一个平方减项。猜想询问该递推的精确渐近增长比。",
+      "statement": "下列递推式是否至少定义一个数列，且每个符合递推式和初值的数列最终各项均为正，其相邻项比值收敛到\n$$\n\\alpha=\\sqrt{\\frac{1+\\sqrt{13}+\\sqrt{2\\sqrt{13}-2}}{4}}\\,?\n$$\n猜想同时断言 $\\alpha$ 是方程 $x^8-x^6-x^4-x^2+1=0$ 的最大实根。收敛的精确含义是，对每个实数 $\\varepsilon>0$，存在整数 $N\\ge 4$，使每个整数 $n\\ge N$ 均满足 $a_n>0$ 及 $\\left|a_{n+1}/a_n-\\alpha\\right|<\\varepsilon$。",
+      "title": "Bernáth 的 OEIS A400645 相邻项比值极限猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161308-2161-bernath-a400645-consecutive-term-ratio",
+  "review_scope": {
+    "boundary_cases": "The recurrence starts at four and reaches back as far as one. A zero radicand is allowed, nearest rounding has no ties on this domain and tail denominators are strictly positive.",
+    "correspondence": {
+      "conclusion": "The target requires existence, eventual positivity and ratio convergence for every admissible sequence, and membership and maximality for the specified real root.",
+      "correspondence": "The signed terms and nested radicals agree with the source formulas. The quantified tail is the epsilon expansion of the limit and the real-root inequality has the maximality direction.",
+      "definitions": "The Lean sequence is natural-valued. The radicand uses signed integer arithmetic and the update rounds its real square root. The exact radical defines the proposed limit.",
+      "hypotheses": "The seed values are zero at indices one through three and one at four. The recurrence and nonnegative radicand apply at every natural index at least four.",
+      "reviewer": "site-review-rtyiRpFiVJJzlhgNXTlg7_ogconCRpdIyTwvMyeLJVI",
+      "scope": "This is the single conjecture in COMMENTS with the A400645 initial values and update. It includes the ratio limit and its exact root identification.",
+      "source_statement": "COMMENTS in OEIS A400645 revision 21 proposes the ratio limit and describes it as the largest real root. NAME, OFFSET and MATHEMATICA fix the recurrence and initial data."
+    },
+    "dependencies": "The target imports Mathlib and uses its numeric types, real square root and round operations. The fixed Trureturing theorem is external proof evidence.",
+    "domains": "Indices and terms are natural numbers, the signed radicand is an integer and the square roots, ratios, epsilon and roots of the octic are real.",
+    "nonvacuity": "The existence conjunct requires an admissible sequence. The octic equality gives a real root so the universal upper bound makes it the largest root.",
+    "preparer": "site-publication-d9752d946c586b6573637df383586e9133c1d8b9",
+    "reviewer": "site-review-rtyiRpFiVJJzlhgNXTlg7_ogconCRpdIyTwvMyeLJVI",
+    "source_sha256": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483",
+    "target_digest": "66c9b7754dfbed850566342580aa8cec51a9097ed2df0c0678913b4c0a7e5486"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bence Bernáth"
+    ],
+    "locator": "A400645, revision 21, the COMMENTS paragraph beginning “Numerical evidence suggests”. NAME gives the recurrence, OFFSET gives the initial index, and MATHEMATICA gives the four initial terms. CROSSREFS identifies the square of the proposed limit with A289917.",
+    "path": "README.md",
+    "prior_credit": "Bence Bernáth proposed the consecutive-term ratio in OEIS A400645 on numerical evidence. The cited Trureturing theorem proves existence, eventual positivity and convergence for every sequence satisfying the signed recurrence and the four initial values, and identifies the limit as the largest real root of the stated polynomial.",
+    "revision": "d9752d946c586b6573637df383586e9133c1d8b9",
+    "sha256": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483"
+  },
+  "source_digest": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483",
+  "sources": {
+    "README.md": {
+      "sha256": "0ed8eda984c36a22cdec9532ce7d3dc3350513a112a0171574bef2aeb5951483"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def bernathA400645Radicand (a : ℕ → ℕ) (n : ℕ) : ℤ :=\n  (a n : ℤ) ^ 2 + (a (n - 1) : ℤ) ^ 2 + (a (n - 2) : ℤ) ^ 2 -\n    (a (n - 3) : ℤ) ^ 2\n\nprivate def bernathA400645IsSourceSequence (a : ℕ → ℕ) : Prop :=\n  a 1 = 0 ∧ a 2 = 0 ∧ a 3 = 0 ∧ a 4 = 1 ∧\n    ∀ n : ℕ, 4 ≤ n →\n      0 ≤ bernathA400645Radicand a n ∧\n        (a (n + 1) : ℤ) = round (Real.sqrt (bernathA400645Radicand a n : ℝ))\n\nprivate noncomputable def bernathA400645SquaredLimit : ℝ :=\n  (1 + Real.sqrt 13 + Real.sqrt (2 * Real.sqrt 13 - 2)) / 4\n\nprivate noncomputable def bernathA400645LimitingRatio : ℝ :=\n  Real.sqrt bernathA400645SquaredLimit\n\ndef wishpool_target_prop : Prop :=\n  (∃ a : ℕ → ℕ, bernathA400645IsSourceSequence a) ∧\n    (∀ a : ℕ → ℕ, bernathA400645IsSourceSequence a →\n      ∀ ε : ℝ, 0 < ε →\n        ∃ N : ℕ, 4 ≤ N ∧\n          ∀ n : ℕ, N ≤ n →\n            0 < a n ∧\n              |(a (n + 1) : ℝ) / (a n : ℝ) - bernathA400645LimitingRatio| < ε) ∧\n    bernathA400645LimitingRatio ^ 8 - bernathA400645LimitingRatio ^ 6 -\n      bernathA400645LimitingRatio ^ 4 - bernathA400645LimitingRatio ^ 2 + 1 = 0 ∧\n    (∀ x : ℝ, x ^ 8 - x ^ 6 - x ^ 4 - x ^ 2 + 1 = 0 → x ≤ bernathA400645LimitingRatio)\n",
+    "state": "preparing",
+    "target_digest": "66c9b7754dfbed850566342580aa8cec51a9097ed2df0c0678913b4c0a7e5486"
+  },
+  "target_id": "proposition"
+}
